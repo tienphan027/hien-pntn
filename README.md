@@ -60,4 +60,4 @@ CV chứa số điện thoại, email, ngày sinh và ảnh chân dung. Nên đ�
 - Chuyển ngôn ngữ **VI / EN** và giao diện **sáng / tối** (ghi nhớ lựa chọn trên trình duyệt).
 - Các mục: Hero · Chỉ số nổi bật · Giới thiệu · Năng lực cốt lõi · Kinh nghiệm (timeline) · Học vấn & Chứng chỉ · Liên hệ.
 - Nút "Tải CV" trỏ tới `dist/cv-vi.pdf`.
-- Không cần build: mở trực tiếp `index.html`, hoặc bật **GitHub Pages** (Settings → Pages → Branch `main` / root) để có link dạng `https://<user>.github.io/hien-ptn/`.
+- Không cần build: mở trực tiếp `index.html`, hoặc bật **GitHub Pages** (Settings → Pages → Branch `main` / root) để có link dạng `https://tienphan027.github.io/hien-pnt/`.
