@@ -13,9 +13,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #e9ecf0; }
 body {
-  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
-  font-size: 9.6pt;
-  line-height: 1.45;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10.4pt;
+  line-height: 1.4;
   color: var(--ink);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -64,7 +64,7 @@ body {
 /* ---------- Main ---------- */
 .main { padding: 14mm 11mm 12mm 10mm; }
 .name {
-  font-family: "Noto Serif", Georgia, serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 19pt; line-height: 1.15; margin: 0; color: var(--navy); white-space: nowrap;
   font-weight: 700; letter-spacing: .01em; text-transform: uppercase;
 }
@@ -72,7 +72,7 @@ body {
 .title-en { margin: .5mm 0 0; font-size: 8.8pt; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; }
 
 .main h2 {
-  font-family: "Noto Serif", Georgia, serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 11pt; color: var(--navy); margin: 6mm 0 2.5mm;
   display: flex; align-items: center; gap: 3mm; text-transform: uppercase; letter-spacing: .05em;
 }
@@ -83,7 +83,7 @@ body {
 
 .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin-top: 4mm; }
 .metric { background: var(--tint); border-top: .8mm solid var(--navy); padding: 2.5mm 2.5mm 2.2mm; }
-.metric .v { font-family: "Noto Serif", Georgia, serif; font-size: 14pt; font-weight: 700; color: var(--navy); line-height: 1; }
+.metric .v { font-family: "Times New Roman", Times, serif; font-size: 14pt; font-weight: 700; color: var(--navy); line-height: 1; }
 .metric .u { display: block; font-size: 7.4pt; color: var(--gold); font-weight: 600; margin-top: .8mm; text-transform: uppercase; letter-spacing: .04em; }
 .metric .l { font-size: 7.6pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.3; }
 
