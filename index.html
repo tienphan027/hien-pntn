@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật Hiền — Priority Banking RM</title>
+<meta name="description" content="Phan Nguyễn Thị Nhật Hiền — Chuyên viên Cao cấp Quan hệ Khách hàng Ưu tiên.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23c9a063' text-anchor='middle'%3ENH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme/lang before paint (storage may be unavailable).
+  (function () {
+    var t = null, l = null;
+    try { t = localStorage.getItem("nh-theme"); l = localStorage.getItem("nh-lang"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    if (l) document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --gold: #b8925a;
+    --gold-2: #d4b07a;
+    --navy: #0b2545;
+    --radius: 14px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf8f4;
+    --bg-2: #ffffff;
+    --bg-3: #f4eee6;
+    --ink: #0b2545;
+    --text: #3b4656;
+    --muted: #7a8494;
+    --line: #e7dfd3;
+    --card: #ffffff;
+    --card-hover: #0b2545;
+    --card-hover-ink: #ffffff;
+    --shadow: 0 18px 50px -20px rgba(11, 37, 69, .25);
+    --outline: rgba(11, 37, 69, .07);
+    --band: #0b2545;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a1220;
+    --bg-2: #0f1a2d;
+    --bg-3: #111e33;
+    --ink: #f5f1ea;
+    --text: #b7c0cd;
+    --muted: #7d8899;
+    --line: #1f2c43;
+    --card: #121f35;
+    --card-hover: #b8925a;
+    --card-hover-ink: #0a1220;
+    --shadow: 0 18px 50px -20px rgba(0, 0, 0, .6);
+    --outline: rgba(212, 176, 122, .09);
+    --band: #0f1a2d;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.7;
+    transition: background .4s var(--ease), color .4s var(--ease);
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+  /* i18n: show only the active language */
+  html[lang="vi"] [lang="en"], html[lang="en"] [lang="vi"] { display: none !important; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 26px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    letter-spacing: .02em; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: transform .25s var(--ease), background .25s, color .25s, border-color .25s, box-shadow .25s;
+    font-family: inherit;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--gold); color: #fff; box-shadow: 0 10px 24px -10px rgba(184, 146, 90, .8); }
+  .btn-primary:hover { transform: translateY(-2px); background: #a6814b; }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    transition: background .3s, box-shadow .3s, padding .3s;
+    padding: 18px 0;
+  }
+  .nav.scrolled { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); padding: 10px 0; }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 20px; }
+  .logo-mark {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    display: grid; place-items: center; color: #fff; font-size: 15px; letter-spacing: .04em;
+  }
+  .nav-links { display: flex; gap: 30px; margin-left: auto; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--text); position: relative; padding: 4px 0; transition: color .2s; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--gold); transition: width .3s var(--ease); }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+  .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+  .nav-tools { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-items: center; background: transparent; color: var(--ink); cursor: pointer;
+    font: 600 12px var(--sans); transition: border-color .2s, color .2s;
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  [data-theme="light"] .i-sun, [data-theme="dark"] .i-moon { display: none; }
+  .menu-btn { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 70px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; width: 760px; height: 760px; right: -200px; top: -160px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 56px 1.1fr .9fr; gap: 30px; align-items: center; position: relative; }
+  .socials { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .socials a {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); transition: all .25s;
+  }
+  .socials a:hover { background: var(--gold); color: #fff; border-color: var(--gold); transform: translateY(-2px); }
+  .socials svg { width: 16px; height: 16px; }
+  .socials::after { content: ""; width: 1px; height: 60px; background: var(--line); }
+
+  .eyebrow { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 14px; }
+  .hero h1 {
+    font-family: var(--serif); color: var(--ink); margin: 0;
+    font-size: clamp(46px, 7vw, 92px); line-height: 1.02; font-weight: 700; letter-spacing: -.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); font-weight: 600; }
+  .hero .fullname { margin: 14px 0 0; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .hero .role { margin: 22px 0 0; font-size: 19px; color: var(--ink); font-weight: 600; }
+  .hero .lead { margin: 10px 0 34px; max-width: 520px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .portrait { position: relative; justify-self: center; width: min(400px, 100%); }
+  .portrait .frame {
+    position: absolute; inset: 26px -22px -22px 26px; border-radius: 220px 220px 18px 18px;
+    border: 2px solid var(--gold);
+  }
+  .portrait .img {
+    position: relative; border-radius: 220px 220px 18px 18px; overflow: hidden;
+    background: linear-gradient(180deg, #eef1f5, #fff); box-shadow: var(--shadow); aspect-ratio: 457 / 538;
+  }
+  .portrait .img img { width: 100%; height: 100%; object-fit: cover; }
+  .badge {
+    position: absolute; background: var(--bg-2); border: 1px solid var(--line); box-shadow: var(--shadow);
+    border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center;
+    animation: float 6s ease-in-out infinite;
+  }
+  .badge b { display: block; font-family: var(--serif); color: var(--ink); font-size: 20px; line-height: 1.1; }
+  .badge small { color: var(--muted); font-size: 12px; line-height: 1.3; display: block; }
+  .badge .dot { width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); display: grid; place-items: center; flex: none; }
+  .badge .dot svg { width: 18px; height: 18px; }
+  .badge.b1 { left: -60px; bottom: 70px; }
+  .badge.b2 { right: -40px; top: 60px; animation-delay: -3s; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  .scroll-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); color: var(--muted); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-hint span { width: 1px; height: 36px; background: linear-gradient(var(--gold), transparent); animation: drip 2s infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- Section headings (template-2 style) ---------- */
+  section { padding: 110px 0; position: relative; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 56px; }
+  .sec-num { color: var(--gold); font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+  .sec-title { position: relative; margin: 0; }
+  .sec-title .ghost {
+    position: absolute; left: -6px; top: 50%; transform: translateY(-50%);
+    font-family: var(--sans); font-weight: 800; font-size: clamp(60px, 10vw, 120px); line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.5px var(--outline); pointer-events: none; user-select: none;
+  }
+  .sec-title h2 { position: relative; font-family: var(--serif); color: var(--ink); font-size: clamp(32px, 4.4vw, 50px); line-height: 1.15; margin: 0; padding-left: 10px; }
+  .sec-sub { max-width: 420px; margin: 0; color: var(--muted); }
+
+  /* ---------- Stats ---------- */
+  .stats { padding: 0; margin-top: -10px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--band); color: #fff; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .stat { padding: 40px 24px; text-align: center; position: relative; }
+  .stat + .stat::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: rgba(255,255,255,.1); }
+  .stat .ic { color: var(--gold-2); margin: 0 auto 14px; width: 26px; height: 26px; }
+  .stat .num { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; line-height: 1; color: #fff; }
+  .stat .num small { font-size: .45em; color: var(--gold-2); margin-left: 4px; font-family: var(--sans); font-weight: 600; }
+  .stat p { margin: 10px 0 0; font-size: 13.5px; color: #a9b6c7; line-height: 1.5; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 70px; align-items: center; }
+  .about h3 { font-family: var(--serif); color: var(--ink); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; margin: 0 0 18px; }
+  .about h3::after { content: ""; display: block; width: 56px; height: 2px; background: var(--gold); margin-top: 18px; }
+  .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 24px 0 34px; }
+  .about-cols p { margin: 0; }
+  .facts { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; font-size: 14.5px; }
+  .facts li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 8px; gap: 12px; }
+  .facts span { color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 600; text-align: right; }
+  .about-visual { position: relative; }
+  .about-visual::before { content: ""; position: absolute; inset: -18px -18px 18px 18px; background: var(--gold); border-radius: 16px; }
+  .quote-card {
+    position: relative; background: var(--navy); color: #e8edf3; border-radius: 16px; padding: 44px 38px; box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .quote-card { background: var(--card); border: 1px solid var(--line); }
+  .quote-card .q { font-family: var(--serif); font-size: 80px; line-height: .6; color: var(--gold-2); display: block; height: 36px; }
+  .quote-card p { font-family: var(--serif); font-size: 21px; line-height: 1.5; margin: 0 0 26px; color: #fff; font-style: italic; }
+  .quote-card ul { list-style: none; margin: 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; font-size: 14.5px; }
+  .quote-card li { display: flex; gap: 12px; }
+  .quote-card li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--gold-2); transform: rotate(45deg); }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--bg-3); }
+  .services::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(600px 300px at 90% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent);
+  }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+  .svc {
+    background: var(--card); border-radius: var(--radius); padding: 38px 28px; border: 1px solid var(--line);
+    transition: background .35s var(--ease), transform .35s var(--ease), box-shadow .35s, color .35s;
+    position: relative; overflow: hidden;
+  }
+  .svc .n { position: absolute; right: 22px; top: 18px; font-family: var(--serif); font-size: 46px; font-weight: 700; color: var(--outline); transition: color .35s; }
+  .svc .ic { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); margin-bottom: 26px; transition: all .35s; }
+  .svc .ic svg { width: 26px; height: 26px; }
+  .svc h4 { font-size: 18px; color: var(--ink); margin: 0 0 12px; line-height: 1.35; transition: color .35s; }
+  .svc p { margin: 0; font-size: 14.5px; transition: color .35s; }
+  .svc:hover, .svc.featured { background: var(--card-hover); transform: translateY(-6px); box-shadow: var(--shadow); }
+  .svc:hover h4, .svc.featured h4 { color: var(--card-hover-ink); }
+  .svc:hover p, .svc.featured p { color: color-mix(in srgb, var(--card-hover-ink) 78%, transparent); }
+  .svc:hover .ic, .svc.featured .ic { background: rgba(255,255,255,.14); color: var(--card-hover-ink); }
+  .svc:hover .n, .svc.featured .n { color: rgba(255,255,255,.12); }
+  .svc-grid:hover .svc.featured:not(:hover) { background: var(--card); transform: none; box-shadow: none; }
+  .svc-grid:hover .svc.featured:not(:hover) h4 { color: var(--ink); }
+  .svc-grid:hover .svc.featured:not(:hover) p { color: var(--text); }
+  .svc-grid:hover .svc.featured:not(:hover) .ic { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); }
+  .svc-grid:hover .svc.featured:not(:hover) .n { color: var(--outline); }
+
+  /* ---------- Experience ---------- */
+  .exp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+  .company {
+    position: sticky; top: 110px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 34px;
+  }
+  .company .logo-box { width: 64px; height: 64px; border-radius: 14px; background: var(--navy); color: var(--gold-2); display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 22px; margin-bottom: 22px; }
+  [data-theme="dark"] .company .logo-box { background: var(--gold); color: var(--navy); }
+  .company h4 { font-size: 21px; margin: 0; color: var(--ink); line-height: 1.35; }
+  .company .meta { color: var(--muted); font-size: 14px; margin: 6px 0 22px; }
+  .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ladder li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text); }
+  .ladder li b { color: var(--ink); font-weight: 600; }
+  .ladder .step { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--bg-3); color: var(--gold); flex: none; }
+  .ladder li:first-child .step { background: var(--gold); color: #fff; }
+  .ladder-arrow { width: 1px; height: 12px; background: var(--line); margin-left: 12.5px; }
+
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--gold), var(--line)); }
+  .job { position: relative; padding-bottom: 46px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: ""; position: absolute; left: -36px; top: 6px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--gold);
+  }
+  .job.current::before { background: var(--gold); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 20%, transparent); }
+  .job .when { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); padding: 4px 12px; border-radius: 999px; }
+  .job h4 { font-size: 21px; color: var(--ink); margin: 12px 0 4px; font-family: var(--serif); }
+  .job .scope { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .job ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .job li { position: relative; padding-left: 22px; font-size: 15px; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 2px; background: var(--gold); }
+  .job li b { color: var(--ink); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: var(--bg-2); }
+
+  /* ---------- Education & certs ---------- */
+  .edu { background: var(--bg-3); }
+  .edu-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 22px; }
+  .edu-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .edu-card .ic { color: var(--gold); width: 30px; height: 30px; margin-bottom: 18px; }
+  .edu-card .yr { font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: .06em; }
+  .edu-card h4 { font-size: 19px; margin: 6px 0 6px; color: var(--ink); line-height: 1.35; }
+  .edu-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- Contact ---------- */
+  .contact-box {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 70px 60px; background: var(--navy); color: #dfe6ef;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center;
+  }
+  [data-theme="dark"] .contact-box { background: linear-gradient(135deg, #13223b, #0f1a2d); border: 1px solid var(--line); }
+  .contact-box::after {
+    content: ""; position: absolute; width: 420px; height: 420px; right: -120px; bottom: -200px; border-radius: 50%;
+    border: 60px solid rgba(184, 146, 90, .12);
+  }
+  .contact-box h2 { font-family: var(--serif); color: #fff; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; margin: 0 0 16px; }
+  .contact-box h2 em { color: var(--gold-2); }
+  .contact-box p { margin: 0 0 30px; color: #b5c1d1; max-width: 460px; }
+  .contact-list { position: relative; z-index: 1; display: grid; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 14px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); transition: background .25s, transform .25s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,.1); transform: translateX(4px); }
+  .contact-item .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--gold); color: #fff; display: grid; place-items: center; flex: none; }
+  .contact-item .ic svg { width: 18px; height: 18px; }
+  .contact-item small { display: block; font-size: 12px; color: #8f9db0; letter-spacing: .08em; text-transform: uppercase; }
+  .contact-item b { color: #fff; font-weight: 600; font-size: 15.5px; word-break: break-all; }
+
+  footer { padding: 34px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 26px; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .badge, .scroll-hint span { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .badge.b1 { left: -20px; } .badge.b2 { right: -10px; }
+  }
+  @media (max-width: 900px) {
+    .nav-links {
+      position: fixed; inset: 64px 16px auto; flex-direction: column; gap: 0; background: var(--bg-2);
+      border: 1px solid var(--line); border-radius: 14px; padding: 8px 20px; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none; transform: translateY(-8px); transition: all .25s var(--ease);
+    }
+    .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .nav-links a:last-child { border-bottom: 0; }
+    .nav-links a::after { display: none; }
+    .nav.open .nav-links { opacity: 1; pointer-events: auto; transform: none; }
+    .nav-tools { margin-left: auto; }
+    .menu-btn { display: grid; }
+    .nav .btn { display: none; }
+    .hero { padding-top: 110px; min-height: 0; }
+    .hero .wrap { grid-template-columns: 1fr; text-align: left; }
+    .socials { flex-direction: row; order: 3; }
+    .socials::after { width: 60px; height: 1px; }
+    .portrait { order: -1; width: min(320px, 86%); margin-bottom: 20px; }
+    .scroll-hint { display: none; }
+    .about-grid, .exp-grid, .contact-box { grid-template-columns: 1fr; }
+    .company { position: static; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3)::before { display: none; }
+    .sec-head { flex-direction: column; align-items: flex-start; }
+    section { padding: 80px 0; }
+    .contact-box { padding: 48px 28px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: calc(100% - 32px); }
+    .about-cols, .facts { grid-template-columns: 1fr; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .badge { padding: 10px 12px; }
+    .badge b { font-size: 16px; }
+    .badge.b1 { left: -8px; bottom: 30px; } .badge.b2 { right: -8px; top: 30px; }
+    .stat { padding: 30px 14px; }
+    .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+  }
+  @media print { .nav, .scroll-hint { display: none; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Nhật Hiền">
+      <span class="logo-mark">NH</span>
+      <span>Nhật Hiền</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
+      <a href="#services"><span lang="vi">Năng lực</span><span lang="en">Expertise</span></a>
+      <a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
+      <a href="#education"><span lang="vi">Học vấn</span><span lang="en">Education</span></a>
+      <a href="#contact"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" aria-label="Đổi ngôn ngữ / Switch language"><span lang="vi">EN</span><span lang="en">VI</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 20px"><span lang="vi">Kết nối</span><span lang="en">Let's talk</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="socials">
+      <a href="tel:0396765944" aria-label="Phone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <a href="mailto:phannguyenthinhathien@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
+      <a href="https://zalo.me/0396765944" target="_blank" rel="noopener" aria-label="Zalo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7L5 21.5l3.5-1.7c1.1.3 2.3.5 3.5.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3zm-3.9 11H5.6l2.3-3H5.8v-1h3.6l-2.3 3h1zm2.2 0h-1v-4h1zm4.2 0h-1.1l-1.7-2.3V14h-1v-4h1l1.8 2.4V10h1zm2.5.1a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"/></svg></a>
+      <a href="dist/cv-vi.pdf" target="_blank" rel="noopener" aria-label="CV PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 18h4"/></svg></a>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow"><span lang="vi">Xin chào, tôi là</span><span lang="en">Hello, I'm</span></p>
+      <h1>Nhật <em>Hiền</em></h1>
+      <p class="fullname">Phan Nguyễn Thị Nhật Hiền</p>
+      <p class="role">
+        <span lang="vi">Chuyên viên Cao cấp Quan hệ Khách hàng Ưu tiên</span>
+        <span lang="en">Senior Priority Banking Relationship Manager</span>
+      </p>
+      <p class="lead">
+        <span lang="vi">Gần 4 năm đồng hành cùng khách hàng cao cấp và chủ doanh nghiệp tại ACB — quản lý danh mục 450–600 tỷ đồng, tư vấn đầu tư và giải pháp tài chính trọn gói, với sự tận tâm và chuẩn mực chuyên nghiệp.</span>
+        <span lang="en">Nearly 4 years serving affluent clients and business owners at ACB — managing a VND 450–600 billion portfolio and delivering investment advice and full-suite financial solutions with care and professionalism.</span>
+      </p>
+      <div class="hero-cta">
+        <a href="dist/cv-vi.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span lang="vi">Tải CV (PDF)</span><span lang="en">Download CV</span>
+        </a>
+        <a href="#experience" class="btn btn-ghost"><span lang="vi">Xem kinh nghiệm</span><span lang="en">View experience</span></a>
+      </div>
+    </div>
+
+    <div class="portrait reveal">
+      <div class="frame"></div>
+      <div class="img"><img src="assets/portrait.png" alt="Phan Nguyễn Thị Nhật Hiền"></div>
+      <div class="badge b1">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></span>
+        <span><b>450–600 <span lang="vi">tỷ</span><span lang="en">bn</span></b><small lang="vi">Danh mục KHUT quản lý</small><small lang="en">Priority portfolio (VND)</small></span>
+      </div>
+      <div class="badge b2">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+        <span><b>Top 3</b><small lang="vi">Thu phí TTQT toàn Cụm</small><small lang="en">Cluster trade-fee income</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll<span></span></div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div class="num"><span data-count="4">4</span><small lang="vi">năm</small><small lang="en">yrs</small></div>
+        <p lang="vi">Kinh nghiệm ngân hàng</p><p lang="en">Banking experience</p>
+      </div>
+      <div class="stat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+        <div class="num"><span data-count="600">600</span><small lang="vi">tỷ</small><small lang="en">bn</small></div>
+        <p lang="vi">Quy mô danh mục tối đa (VNĐ)</p><p lang="en">Peak portfolio size (VND)</p>
+      </div>
+      <div class="stat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5l7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z"/></svg>
+        <div class="num">Top <span data-count="3">3</span></div>
+        <p lang="vi">Thu phí TTQT Cụm Q1/2026</p><p lang="en">Cluster trade-fee ranking, Q1/2026</p>
+      </div>
+      <div class="stat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        <div class="num"><span data-count="2">2</span><small lang="vi">cấp</small><small lang="en">levels</small></div>
+        <p lang="vi">Thăng tiến trong 3 năm</p><p lang="en">Promotions in 3 years</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-num">01.</p>
+        <div class="sec-title"><span class="ghost" aria-hidden="true">About</span><h2><span lang="vi">Giới thiệu</span><span lang="en">About Me</span></h2></div>
+      </div>
+      <p class="sec-sub"><span lang="vi">Tận tâm với khách hàng, kỷ luật với mục tiêu.</span><span lang="en">Devoted to clients, disciplined about goals.</span></p>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <h3><span lang="vi">Đồng hành cùng tài sản của khách hàng — bằng sự chuyên nghiệp và tin cậy.</span><span lang="en">Growing clients' wealth — with professionalism and trust.</span></h3>
+        <div class="about-cols">
+          <p lang="vi">Bắt đầu từ vị trí Dịch vụ Khách hàng Cá nhân tại ACB Chi nhánh Bắc Sài Gòn — một trong bốn đơn vị lớn nhất khu vực TP.HCM — tôi được bổ nhiệm trước hạn và thăng tiến lên Giám đốc Quan hệ Khách hàng Ưu tiên 2.</p>
+          <p lang="en">Starting as a Personal Banking Officer at ACB North Saigon — one of the four largest branches in HCMC — I was promoted ahead of schedule to Priority Relationship Director 2.</p>
+          <p lang="vi">Thế mạnh của tôi là xây dựng quan hệ bền vững với chủ doanh nghiệp vừa và lớn, khai thác hệ sinh thái quanh khách hàng và định hướng chuyên sâu vào quản lý gia sản.</p>
+          <p lang="en">My strength is building lasting relationships with mid-to-large business owners, unlocking each client's wider ecosystem, with a focus on wealth management.</p>
+        </div>
+        <ul class="facts">
+          <li><span lang="vi">Ngày sinh</span><span lang="en">Born</span><b>01/04/2000</b></li>
+          <li><span lang="vi">Nơi ở</span><span lang="en">Based in</span><b>Gò Vấp, TP.HCM</b></li>
+          <li><span lang="vi">Học vấn</span><span lang="en">Degree</span><b lang="vi">Cử nhân Kế toán – UEH</b><b lang="en">B.A. Accounting – UEH</b></li>
+          <li><span lang="vi">Công tác xa</span><span lang="en">Travel</span><b lang="vi">Sẵn sàng</b><b lang="en">Available</b></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary"><span lang="vi">Liên hệ với tôi</span><span lang="en">Contact me</span></a>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="quote-card">
+          <span class="q">“</span>
+          <p lang="vi">Mỗi khách hàng ưu tiên là một mối quan hệ dài hạn — được xây bằng sự thấu hiểu, chính trực và kết quả.</p>
+          <p lang="en">Every priority client is a long-term relationship — built on understanding, integrity and results.</p>
+          <ul lang="vi">
+            <li>Quyết đoán, chủ động, chịu áp lực tốt</li>
+            <li>Nhạy bén cơ hội kinh doanh với khách hàng cao cấp</li>
+            <li>Tư duy dịch vụ, đề cao trải nghiệm khách hàng</li>
+          </ul>
+          <ul lang="en">
+            <li>Decisive, proactive, thrives under pressure</li>
+            <li>Sharp eye for opportunities with affluent clients</li>
+            <li>Service mindset, client experience first</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-num">02.</p>
+        <div class="sec-title"><span class="ghost" aria-hidden="true">Expertise</span><h2><span lang="vi">Năng lực cốt lõi</span><span lang="en">Core Expertise</span></h2></div>
+      </div>
+      <p class="sec-sub"><span lang="vi">Giải pháp tài chính trọn gói cho khách hàng cá nhân cao cấp và chủ doanh nghiệp.</span><span lang="en">Full-suite financial solutions for affluent individuals and business owners.</span></p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc featured reveal">
+        <span class="n">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v2h18V7z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18"/></svg></div>
+        <h4 lang="vi">Quản lý danh mục Khách hàng Ưu tiên</h4><h4 lang="en">Priority Portfolio Management</h4>
+        <p lang="vi">Chăm sóc, duy trì và nâng hạng tệp KHUT từ 3 tỷ; phân loại theo tài sản, dòng tiền và nhu cầu.</p>
+        <p lang="en">Servicing, retaining and upgrading priority clients from VND 3bn, segmented by assets, cash flow and needs.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="n">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></div>
+        <h4 lang="vi">Tư vấn đầu tư & Quản lý gia sản</h4><h4 lang="en">Investment & Wealth Advisory</h4>
+        <p lang="vi">Tư vấn sản phẩm đầu tư chủ lực, chứng khoán, bảo hiểm — Big Deal chứng khoán Q3/2026.</p>
+        <p lang="en">Advising flagship investment products, securities and insurance — securities Big Deal, Q3/2026.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="n">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+        <h4 lang="vi">Giải pháp cho Chủ doanh nghiệp</h4><h4 lang="en">Business Owner Solutions</h4>
+        <p lang="vi">Bán chéo CASA, tiền gửi, vay cá nhân và nghiệp vụ doanh nghiệp; khai thác hệ sinh thái khách hàng.</p>
+        <p lang="en">Cross-selling CASA, deposits, personal loans and corporate services across the client's ecosystem.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="n">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h4 lang="vi">Thanh toán quốc tế & Thẻ</h4><h4 lang="en">International Payments & Cards</h4>
+        <p lang="vi">Top 3 Cụm thu phí chuyển tiền TTQT; Top 10 Vùng HCM 2 hoàn thành KPI thẻ tín dụng T10/2026.</p>
+        <p lang="en">Top 3 in cluster for remittance fees; Top 10 in HCM Region 2 for credit-card KPI, Oct 2026.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-num">03.</p>
+        <div class="sec-title"><span class="ghost" aria-hidden="true">Career</span><h2><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></h2></div>
+      </div>
+      <p class="sec-sub"><span lang="vi">Lộ trình thăng tiến liên tục tại cùng một ngân hàng.</span><span lang="en">Steady progression within one bank.</span></p>
+    </div>
+
+    <div class="exp-grid">
+      <aside class="company reveal">
+        <div class="logo-box">ACB</div>
+        <h4 lang="vi">Ngân hàng TMCP Á Châu</h4><h4 lang="en">Asia Commercial Bank (ACB)</h4>
+        <p class="meta"><span lang="vi">Chi nhánh Bắc Sài Gòn · 02/2023 – nay</span><span lang="en">North Saigon Branch · 02/2023 – present</span></p>
+        <ul class="ladder">
+          <li><span class="step">3</span><span><b lang="vi">GĐ QHKH Ưu tiên 2</b><b lang="en">Priority RM Director 2</b> · 450–600 <span lang="vi">tỷ</span><span lang="en">bn</span></span></li>
+          <li class="ladder-arrow" aria-hidden="true"></li>
+          <li><span class="step">2</span><span><b lang="vi">GĐ QHKH Ưu tiên 1</b><b lang="en">Priority RM Director 1</b> · 250–400 <span lang="vi">tỷ</span><span lang="en">bn</span></span></li>
+          <li class="ladder-arrow" aria-hidden="true"></li>
+          <li><span class="step">1</span><span><b lang="vi">NV DV Khách hàng Cá nhân</b><b lang="en">Personal Banking Officer</b> · 50–100 <span lang="vi">tỷ</span><span lang="en">bn</span></span></li>
+        </ul>
+      </aside>
+
+      <div class="timeline">
+        <div class="job current reveal">
+          <span class="when">11/2025 — <span lang="vi">NAY</span><span lang="en">PRESENT</span></span>
+          <h4 lang="vi">Giám đốc Quan hệ Khách hàng Ưu tiên 2</h4><h4 lang="en">Priority Relationship Director 2</h4>
+          <p class="scope" lang="vi">Danh mục 450–600 tỷ · Phân khúc từ 3 tỷ · Chủ doanh nghiệp vừa & lớn</p>
+          <p class="scope" lang="en">VND 450–600bn portfolio · Clients from VND 3bn · Mid-to-large business owners</p>
+          <ul lang="vi">
+            <li>Quản lý, chăm sóc danh mục KHUT quy mô <b>450–600 tỷ đồng</b>; tìm kiếm khách hàng mới và nâng hạng KHUT hiện hữu.</li>
+            <li>Bán chéo CASA, tiền gửi, đầu tư, thẻ, bảo hiểm và dịch vụ nước ngoài cho tệp <b>chủ doanh nghiệp</b>.</li>
+            <li><b>Big Deal chứng khoán Q3/2026</b> · <b>Top 3 Cụm</b> thu phí TTQT Q1/2026 và phí lũy kế đến Q3/2026 · <b>Top 10 Vùng HCM 2</b> KPI thẻ tín dụng T10/2026.</li>
+            <li>Tham gia lộ trình <b>Quản lý tập sự</b>; hướng dẫn The Next Banker và nhân viên học việc.</li>
+          </ul>
+          <ul lang="en">
+            <li>Managing a <b>VND 450–600bn</b> priority portfolio; acquiring new clients and upgrading existing ones.</li>
+            <li>Cross-selling CASA, deposits, investments, cards, insurance and overseas services to <b>business owners</b>.</li>
+            <li><b>Securities Big Deal Q3/2026</b> · <b>Top 3 in cluster</b> for trade-fee income Q1/2026 & YTD Q3/2026 · <b>Top 10 HCM Region 2</b> credit-card KPI, Oct 2026.</li>
+            <li>Selected for the <b>Management Trainee</b> track; mentoring The Next Banker trainees and interns.</li>
+          </ul>
+          <div class="tags"><span class="tag">Wealth Management</span><span class="tag">HNWI</span><span class="tag">Cross-sell</span><span class="tag">Team Coaching</span></div>
+        </div>
+
+        <div class="job reveal">
+          <span class="when">08/2024 — 11/2025</span>
+          <h4 lang="vi">Giám đốc Quan hệ Khách hàng Ưu tiên 1</h4><h4 lang="en">Priority Relationship Director 1</h4>
+          <p class="scope" lang="vi">Danh mục 250–400 tỷ</p><p class="scope" lang="en">VND 250–400bn portfolio</p>
+          <ul lang="vi">
+            <li>Quản lý danh mục KHUT quy mô <b>250–400 tỷ đồng</b>; chịu trách nhiệm chỉ tiêu huy động, phí, thẻ, khách hàng mới, đầu tư và bảo hiểm.</li>
+            <li>Khai thác khách hàng hiện hữu, bán chéo vay cá nhân và nghiệp vụ doanh nghiệp.</li>
+          </ul>
+          <ul lang="en">
+            <li>Managed a <b>VND 250–400bn</b> priority portfolio; owned targets for deposits, fees, cards, new clients, investment and insurance.</li>
+            <li>Deepened existing relationships; cross-sold personal loans and corporate services.</li>
+          </ul>
+        </div>
+
+        <div class="job reveal">
+          <span class="when">02/2023 — 08/2024</span>
+          <h4 lang="vi">Nhân viên Dịch vụ Khách hàng Cá nhân</h4><h4 lang="en">Personal Banking Officer</h4>
+          <p class="scope" lang="vi">Danh mục 50–100 tỷ</p><p class="scope" lang="en">VND 50–100bn portfolio</p>
+          <ul lang="vi">
+            <li>Quản lý và phát triển khách hàng tiêu chuẩn, quy mô cá nhân <b>50–100 tỷ đồng</b>.</li>
+            <li>Tài khoản, thẻ tín dụng, huy động, thanh toán quốc tế và dịch vụ đi kèm.</li>
+          </ul>
+          <ul lang="en">
+            <li>Managed and grew a <b>VND 50–100bn</b> standard-client book.</li>
+            <li>Accounts, credit cards, deposits, international payments and related services.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="edu" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-num">04.</p>
+        <div class="sec-title"><span class="ghost" aria-hidden="true">Education</span><h2><span lang="vi">Học vấn & Chứng chỉ</span><span lang="en">Education & Certificates</span></h2></div>
+      </div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        <span class="yr">2018 — 2023</span>
+        <h4 lang="vi">Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)</h4><h4 lang="en">University of Economics Ho Chi Minh City (UEH)</h4>
+        <p lang="vi">Cử nhân Kế toán · Chính quy · Xếp loại Khá</p><p lang="en">B.A. in Accounting · Full-time · Good classification</p>
+      </div>
+      <div class="edu-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="yr">IC3</span>
+        <h4 lang="vi">Chứng chỉ Tin học quốc tế</h4><h4 lang="en">Digital Literacy Certification</h4>
+        <p lang="vi">Internet & Computing Core Certification</p><p lang="en">Internet & Computing Core Certification</p>
+      </div>
+      <div class="edu-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+        <span class="yr">TOEIC</span>
+        <h4 lang="vi">Tiếng Anh</h4><h4 lang="en">English</h4>
+        <p lang="vi">Giao tiếp công việc với khách hàng</p><p lang="en">Professional client communication</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div style="position:relative;z-index:1">
+        <p class="eyebrow">05. <span lang="vi">Liên hệ</span><span lang="en">Contact</span></p>
+        <h2 lang="vi">Cùng xây dựng <em>giá trị bền vững</em> cho khách hàng.</h2>
+        <h2 lang="en">Let's build <em>lasting value</em> for clients.</h2>
+        <p lang="vi">Sẵn sàng trao đổi về cơ hội hợp tác ở vị trí Quan hệ Khách hàng Ưu tiên / Quản lý gia sản.</p>
+        <p lang="en">Open to conversations about Priority Banking and Wealth Management opportunities.</p>
+        <a href="dist/cv-vi.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span lang="vi">Tải CV đầy đủ</span><span lang="en">Download full CV</span>
+        </a>
+      </div>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:0396765944">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+          <span><small lang="vi">Điện thoại / Zalo</small><small lang="en">Phone / Zalo</small><b>0396 765 944</b></span>
+        </a>
+        <a class="contact-item" href="mailto:phannguyenthinhathien@gmail.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span>
+          <span><small>Email</small><b>phannguyenthinhathien@gmail.com</b></span>
+        </a>
+        <div class="contact-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <span><small lang="vi">Khu vực</small><small lang="en">Location</small><b lang="vi">Gò Vấp, TP. Hồ Chí Minh</b><b lang="en">Go Vap, Ho Chi Minh City</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Phan Nguyễn Thị Nhật Hiền</span>
+    <span lang="vi">Chuyên viên Cao cấp Quan hệ Khách hàng Ưu tiên</span>
+    <span lang="en">Senior Priority Banking Relationship Manager</span>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = t; save("nh-theme", t);
+  });
+  document.getElementById("langBtn").addEventListener("click", () => {
+    const l = root.lang === "vi" ? "en" : "vi";
+    root.lang = l; save("nh-lang", l);
+  });
+
+  const nav = document.getElementById("nav");
+  document.getElementById("menuBtn").addEventListener("click", () => nav.classList.toggle("open"));
+  document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Active nav link
+  const links = [...document.querySelectorAll("#navLinks a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+
+  // Reveal + count-up
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const countUp = el => {
+    const end = +el.dataset.count; if (reduce) return;
+    const t0 = performance.now(), dur = 1400;
+    const tick = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+</script>
+</body>
+</html>

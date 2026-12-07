@@ -52,3 +52,12 @@ Nguồn tham khảo: TopCV, VietnamWorks HR Insider, CakeCV, Zety, Enhancv, Live
 ## Lưu ý bảo mật
 
 CV chứa số điện thoại, email, ngày sinh và ảnh chân dung. Nên để repository ở chế độ **Private** trên GitHub.
+
+## Trang web cá nhân (portfolio)
+
+`index.html` — trang một trang (one-page) giới thiệu bản thân, lấy cảm hứng từ hai phong cách: serif thanh lịch (chế độ sáng) và nền tối đậm với số thứ tự/chữ viền lớn (chế độ tối), tông navy + vàng đồng.
+
+- Chuyển ngôn ngữ **VI / EN** và giao diện **sáng / tối** (ghi nhớ lựa chọn trên trình duyệt).
+- Các mục: Hero · Chỉ số nổi bật · Giới thiệu · Năng lực cốt lõi · Kinh nghiệm (timeline) · Học vấn & Chứng chỉ · Liên hệ.
+- Nút "Tải CV" trỏ tới `dist/cv-vi.pdf`.
+- Không cần build: mở trực tiếp `index.html`, hoặc bật **GitHub Pages** (Settings → Pages → Branch `main` / root) để có link dạng `https://<user>.github.io/hien-ptn/`.
