@@ -1,0 +1,116 @@
+/* Banking CV template — A4, conservative navy + muted gold, ATS-friendly single text flow */
+:root {
+  --navy: #0b2545;
+  --navy-2: #13315c;
+  --gold: #a8874f;
+  --ink: #1f2933;
+  --muted: #5b6672;
+  --rule: #d9dee5;
+  --tint: #f3f5f8;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #e9ecf0; }
+body {
+  font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(11, 37, 69, .12);
+  display: grid;
+  grid-template-columns: 64mm 1fr;
+}
+@media print { .page { margin: 0; box-shadow: none; height: 296.8mm; min-height: 0; overflow: hidden; } html, body { background: #fff; height: 297mm; overflow: hidden; } }
+
+/* ---------- Sidebar ---------- */
+.side {
+  background: var(--navy);
+  color: #e8edf3;
+  padding: 14mm 7mm 12mm 8mm;
+}
+.photo {
+  width: 36mm; height: 44mm;
+  object-fit: cover; object-position: center 20%;
+  display: block; margin: 0 auto 7mm;
+  border: 1.2mm solid #fff;
+  outline: .4mm solid var(--gold);
+}
+.side h2 {
+  font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); margin: 6mm 0 2.5mm; font-weight: 600;
+  padding-bottom: 1.5mm; border-bottom: .3mm solid rgba(168, 135, 79, .5);
+}
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { margin: 0 0 1.8mm; font-size: 8.8pt; }
+.contact li { display: grid; grid-template-columns: 4.5mm 1fr; gap: 1.5mm; word-break: break-word; }
+.contact li.email span { font-size: 7.5pt; letter-spacing: -.015em; white-space: nowrap; }
+.contact svg { width: 3.4mm; height: 3.4mm; fill: var(--gold); margin-top: .6mm; }
+.kv li { display: flex; justify-content: space-between; gap: 2mm; border-bottom: .2mm dotted rgba(255,255,255,.18); padding-bottom: 1mm; }
+.kv span:first-child { color: #a9b6c6; }
+.chips li { padding-left: 3.5mm; position: relative; }
+.chips li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.4mm; height: 1.4mm; background: var(--gold); transform: rotate(45deg); }
+.side p { margin: 0; font-size: 8.8pt; color: #d5dde7; }
+
+/* ---------- Main ---------- */
+.main { padding: 14mm 11mm 12mm 10mm; }
+.name {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 19pt; line-height: 1.15; margin: 0; color: var(--navy); white-space: nowrap;
+  font-weight: 700; letter-spacing: .01em; text-transform: uppercase;
+}
+.title { margin: 2mm 0 0; font-size: 11pt; color: var(--navy-2); font-weight: 600; }
+.title-en { margin: .5mm 0 0; font-size: 8.8pt; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; }
+
+.main h2 {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 11pt; color: var(--navy); margin: 6mm 0 2.5mm;
+  display: flex; align-items: center; gap: 3mm; text-transform: uppercase; letter-spacing: .05em;
+}
+.main h2::after { content: ""; flex: 1; height: .3mm; background: var(--rule); }
+.main h2::before { content: ""; width: 5mm; height: .9mm; background: var(--gold); }
+
+.summary { margin: 0; text-align: justify; }
+
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin-top: 4mm; }
+.metric { background: var(--tint); border-top: .8mm solid var(--navy); padding: 2.5mm 2.5mm 2.2mm; }
+.metric .v { font-family: "Noto Serif", Georgia, serif; font-size: 14pt; font-weight: 700; color: var(--navy); line-height: 1; }
+.metric .u { display: block; font-size: 7.4pt; color: var(--gold); font-weight: 600; margin-top: .8mm; text-transform: uppercase; letter-spacing: .04em; }
+.metric .l { font-size: 7.6pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.3; }
+
+.org { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.org h3 { margin: 0; font-size: 10.6pt; color: var(--navy); }
+.org .period { font-size: 8.8pt; color: var(--muted); white-space: nowrap; }
+.unit { color: var(--muted); font-size: 8.6pt; margin: .5mm 0 2mm; }
+
+.roles { border-left: .4mm solid var(--rule); margin-left: 1.2mm; padding-left: 5mm; }
+.role { position: relative; margin-bottom: 3mm; break-inside: avoid; }
+.role::before {
+  content: ""; position: absolute; left: -6.55mm; top: 1.2mm;
+  width: 2.4mm; height: 2.4mm; border-radius: 50%;
+  background: #fff; border: .6mm solid var(--gold);
+}
+.role:first-child::before { background: var(--gold); }
+.role-head { display: flex; justify-content: space-between; gap: 4mm; }
+.role-head strong { color: var(--navy-2); font-size: 9.8pt; }
+.role-head span { font-size: 8.6pt; color: var(--gold); font-weight: 600; white-space: nowrap; }
+.role ul { margin: 1.2mm 0 0; padding-left: 4mm; }
+.role li { margin-bottom: .8mm; }
+.role li::marker { color: var(--gold); }
+.role b { color: var(--navy); font-weight: 600; }
+
+.edu { display: flex; justify-content: space-between; gap: 4mm; }
+.edu strong { color: var(--navy); }
+.edu .d { color: var(--muted); font-size: 8.8pt; }
+.edu .period { color: var(--muted); font-size: 8.8pt; white-space: nowrap; }
+
+.footer-note { margin-top: 6mm; font-size: 7.6pt; color: var(--muted); border-top: .2mm solid var(--rule); padding-top: 2mm; }

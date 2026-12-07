@@ -1,0 +1,106 @@
+{
+  "lang": "vi",
+  "labels": {
+    "summary": "Tóm tắt chuyên môn",
+    "highlights": "Thành tích nổi bật",
+    "experience": "Kinh nghiệm làm việc",
+    "competencies": "Năng lực cốt lõi",
+    "education": "Học vấn",
+    "certifications": "Chứng chỉ & Ngoại ngữ",
+    "strengths": "Điểm mạnh",
+    "interests": "Sở thích",
+    "personal": "Thông tin cá nhân",
+    "present": "nay",
+    "dob": "Ngày sinh",
+    "gender": "Giới tính",
+    "marital": "Hôn nhân",
+    "hometown": "Quê quán",
+    "mobility": "Công tác xa"
+  },
+  "person": {
+    "name": "Phan Nguyễn Thị Nhật Hiền",
+    "title": "Chuyên viên Cao cấp Quan hệ Khách hàng Ưu tiên",
+    "titleEn": "Senior Priority Banking Relationship Manager",
+    "photo": "assets/portrait.png",
+    "phone": "0396 765 944",
+    "email": "phannguyenthinhathien@gmail.com",
+    "location": "Phường Gò Vấp, TP. Hồ Chí Minh",
+    "dob": "01/04/2000",
+    "gender": "Nữ",
+    "marital": "Độc thân",
+    "hometown": "Gia Lai",
+    "mobility": "Sẵn sàng"
+  },
+  "summary": "Gần 4 năm kinh nghiệm tại Ngân hàng TMCP Á Châu (ACB) – Chi nhánh Bắc Sài Gòn, một trong bốn đơn vị có quy mô lớn nhất khu vực TP.HCM. Hiện là Giám đốc Quan hệ Khách hàng Ưu tiên 2, quản lý danh mục 450–600 tỷ đồng với tệp khách hàng chủ doanh nghiệp vừa và lớn. Thăng tiến hai cấp trong ba năm, được bổ nhiệm trước hạn so với quy định của ACB; liên tục nằm trong nhóm dẫn đầu Cụm/Vùng về thu phí thanh toán quốc tế, thẻ tín dụng và sản phẩm đầu tư. Định hướng phát triển chuyên sâu về quản lý gia sản (wealth management) cho phân khúc khách hàng cao cấp.",
+  "metrics": [
+    { "value": "450–600", "unit": "tỷ đồng", "label": "Quy mô danh mục KHUT đang quản lý" },
+    { "value": "Top 3", "unit": "Cụm", "label": "Thu phí TTQT Q1/2026 & phí lũy kế đến Q3/2026" },
+    { "value": "Top 10", "unit": "Vùng HCM 2", "label": "Tỷ lệ hoàn thành KPI thẻ tín dụng T10/2026" },
+    { "value": "2", "unit": "cấp thăng tiến", "label": "Từ DVKH lên GĐ KHUT 2, bổ nhiệm trước hạn" }
+  ],
+  "experience": [
+    {
+      "company": "Ngân hàng TMCP Á Châu (ACB)",
+      "unit": "Chi nhánh Bắc Sài Gòn · 138A–140 Quang Trung, Gò Vấp, TP.HCM",
+      "period": "02/2023 – nay",
+      "roles": [
+        {
+          "title": "Giám đốc Quan hệ Khách hàng Ưu tiên 2",
+          "period": "11/2025 – nay",
+          "bullets": [
+            "Quản lý và phát triển danh mục khách hàng ưu tiên quy mô <b>450–600 tỷ đồng</b>, phân khúc tài sản từ <b>3 tỷ đồng</b> trở lên.",
+            "Tư vấn và bán chéo trọn gói sản phẩm cho tệp <b>chủ doanh nghiệp vừa và lớn</b>: CASA, tiền gửi, đầu tư, thẻ, bảo hiểm, dịch vụ nước ngoài.",
+            "Phân loại khách hàng theo giá trị tài sản, dòng tiền và nhu cầu; tìm kiếm khách hàng mới và nâng hạng KHUT hiện hữu theo sản phẩm đầu tư chủ lực từng thời kỳ.",
+            "<b>Big Deal sản phẩm đầu tư chứng khoán Q3/2026</b>; Top 3 Cụm về thu phí TTQT Q1/2026 và phí lũy kế đến Q3/2026; Top 10 Vùng HCM 2 về KPI thẻ tín dụng T10/2026.",
+            "Tham gia lộ trình <b>Quản lý tập sự</b>: phát triển năng lực quản trị đội ngũ, điều hành kinh doanh nhóm; hướng dẫn chương trình The Next Banker và nhân viên học việc."
+          ]
+        },
+        {
+          "title": "Giám đốc Quan hệ Khách hàng Ưu tiên 1",
+          "period": "08/2024 – 11/2025",
+          "bullets": [
+            "Quản lý danh mục khách hàng ưu tiên cá nhân quy mô <b>250–400 tỷ đồng</b>; chịu trách nhiệm chỉ tiêu huy động, phí, thẻ, khách hàng mới, sản phẩm đầu tư và bảo hiểm.",
+            "Khai thác khách hàng hiện hữu để gia tăng số sản phẩm/khách hàng; bán chéo vay cá nhân và nghiệp vụ doanh nghiệp.",
+            "Được thăng tiến lên GĐ QHKH Ưu tiên 2 theo lộ trình phát triển nghề nghiệp."
+          ]
+        },
+        {
+          "title": "Nhân viên Dịch vụ Khách hàng Cá nhân",
+          "period": "02/2023 – 08/2024",
+          "bullets": [
+            "Quản lý và phát triển danh mục khách hàng tiêu chuẩn (AUM bình quân ≤ 1 tỷ đồng), quy mô cá nhân <b>50–100 tỷ đồng</b>.",
+            "Phát triển khách hàng cá nhân với tài khoản, thẻ tín dụng, huy động, thanh toán quốc tế và dịch vụ đi kèm; được chuyển sang khối Khách hàng Ưu tiên."
+          ]
+        }
+      ]
+    }
+  ],
+  "competencies": [
+    "Quản lý danh mục KHUT / AUM",
+    "Tư vấn đầu tư & quản lý gia sản",
+    "Khách hàng chủ doanh nghiệp (HNWI)",
+    "Bán chéo: CASA, tiền gửi, thẻ, bảo hiểm",
+    "Thanh toán quốc tế",
+    "Phân khúc theo tài sản & dòng tiền",
+    "Phát triển & nâng hạng khách hàng",
+    "Huấn luyện đội ngũ (The Next Banker)"
+  ],
+  "education": [
+    {
+      "school": "Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)",
+      "degree": "Cử nhân Kế toán · Chính quy · Xếp loại Khá",
+      "period": "2018 – 2023"
+    }
+  ],
+  "certifications": [
+    { "name": "Chứng chỉ Tin học quốc tế IC3", "note": "" },
+    { "name": "Tiếng Anh – TOEIC", "note": "" }
+  ],
+  "strengths": [
+    "Quyết đoán, chủ động, chịu áp lực tốt, định hướng hoàn thành mục tiêu",
+    "Xây dựng và duy trì quan hệ bền vững, nhận diện cơ hội kinh doanh với khách hàng cao cấp",
+    "Quản trị danh mục quy mô lớn, khai thác hệ sinh thái xung quanh khách hàng",
+    "Tư duy dịch vụ, đề cao sự chuyên nghiệp và trải nghiệm khách hàng"
+  ],
+  "interests": "Tài chính – quản lý gia sản, khóa học kỹ năng mềm · Du lịch, kết nối · Pickleball, cầu lông, chạy bộ"
+}

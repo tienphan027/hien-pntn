@@ -1,0 +1,11 @@
+{
+  "name": "hien-ptn-cv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Banking CV template (A4, data-driven) – Senior Priority Banking RM",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs vi",
+    "build:html": "node src/build.mjs vi --no-pdf"
+  }
+}
